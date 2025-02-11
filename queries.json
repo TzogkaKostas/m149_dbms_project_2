@@ -29,3 +29,202 @@
 	  }
 	}
 ]
+
+// query 2
+[
+	{
+	  $match: {
+		"Crm Cd": 354,
+		"TIME OCC": {
+		  $gte: "0800",
+		  $lte: "1700"
+		}
+	  }
+	},
+	{
+	  $group: {
+		_id: "$Date Rptd",
+		total_reports: { $sum: 1 }
+	  }
+	},
+	{
+	  $sort: {
+		"_id": 1
+	  }
+	}
+]
+  
+
+// query 3
+
+[
+	{
+		$match: {
+		"DATE OCC": "03/01/2020 12:00:00 AM"
+		}
+	},
+	{
+		$project: {
+		"AREA NAME": 1,
+		Crimes: [
+			"$Crm Cd 1",
+			"$Crm Cd 2",
+			"$Crm Cd 3",
+			"$Crm Cd 4"
+		]
+		}
+	},
+	{
+		$unwind: "$Crimes"
+	},
+	{
+		$match: {
+		Crimes: {
+			$ne: null
+		}
+		}
+	},
+	{
+		$group: {
+		_id: {
+			"AREA NAME": "$AREA NAME",
+			Crime: "$Crimes"
+		},
+		count: {
+			$sum: 1
+		}
+		}
+	},
+	{
+		$group: {
+		_id: "$_id.AREA NAME",
+		"Top Crimes": {
+			$push: {
+			"Crime Code": "$_id.Crime",
+			Count: "$count"
+			}
+		}
+		}
+	},
+	{
+		$project: {
+		"Top Crimes": {
+			$slice: ["$Top Crimes", 3]
+		} // Get only the top 3 crimes per area
+		}
+	}
+]
+
+
+// query 4
+[
+	{
+		$match: {
+			"TIME OCC": {
+			$gte: "0800",
+			$lte: "1700"
+			}
+		}
+		},
+	{
+		"$group": {
+		"_id": "$Crm Cd",
+		"count": { "$sum": 1 }
+		}
+	},
+	{
+		"$sort": { "count": 1 }
+	},
+	{ "$limit": 2 }
+]
+  
+
+// query 6
+[
+	{
+	  $lookup: {
+		from: "reports",
+		localField: "DR_NO",
+		foreignField: "DR_NO",
+		as: "report_details"
+	  }
+	},
+	{
+	  $unwind: "$report_details"
+	},
+	// {
+	//   $match: {
+	//     "report_details.date_occ":
+	//       "03/01/2020 12:00:00 AM" // Replace with your desired date
+	//   }
+	// },
+	{
+	  $group: {
+		_id: "$DR_NO",
+		upvote_count: {
+		  $sum: 1
+		}
+	  }
+	},
+	{
+	  $sort: {
+		upvote_count: -1
+	  }
+	},
+	{
+	  $limit: 50
+	}
+  ]
+
+// query 7
+[
+	{
+		"$group": {
+		"_id": "$badge_number",
+		"count": { "$sum": 1 }
+		}
+	},
+	{
+		"$sort": { "count": -1 }
+	},
+  {$limit: 50}
+]
+
+//query 8
+[
+	{
+	  $lookup: {
+		from: "reports",
+		localField: "DR_NO",
+		foreignField: "DR_NO",
+		as: "report_info"
+	  }
+	},
+	{
+	  $unwind: "$report_info"
+	},
+	{
+	  $group: {
+		_id: {
+		  badge_number: "$badge_number",
+		  area_name: "$report_info.AREA NAME"
+		}
+	  }
+	},
+	{
+	  $group: {
+		_id: "$_id.badge_number",
+		total_areas: {
+		  $sum: 1
+		}
+	  }
+	},
+	{
+	  $sort: {
+		total_areas: -1
+	  }
+	},
+	{
+	  $limit: 50
+	}
+  ]
