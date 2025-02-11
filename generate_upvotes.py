@@ -39,13 +39,18 @@ def generate_officers(fake, num_officers):
 	used_badge_numbers = set()
 	officers = {}
 
+	emails = [fake.email() for _ in range(int(0.95*num_officers))]
+
 	while len(used_badge_numbers) < num_officers:
 		badge_number = fake.random_int(min=1000, max=9999)
 		if badge_number not in used_badge_numbers:
 			used_badge_numbers.add(badge_number)
+
+			email = random.choice(emails)
+
 			officers[badge_number] = {
 				'name': fake.name(),
-				'email': fake.email(),
+				'email': email,
 				'badge_number': badge_number,
 				'total_upvotes': 0
 			}
