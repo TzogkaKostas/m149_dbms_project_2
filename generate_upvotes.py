@@ -65,7 +65,7 @@ def get_random_officer(officers, max_upvotes):
 def generate_upvotes(report_ids, officers, upvote_threshold=1/3, max_upvotes=1000):
 	upvotes = []
 
-	upvoted_reports = random.sample(report_ids.tolist(), int(len(report_ids) * upvote_threshold))
+	upvoted_reports = random.choices(report_ids.tolist(), k=int(len(report_ids) * upvote_threshold))
 
 	for report_id in upvoted_reports:
 		officer = get_random_officer(officers, max_upvotes)
