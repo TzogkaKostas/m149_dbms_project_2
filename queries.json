@@ -137,6 +137,38 @@
 	},
 	{ "$limit": 2 }
 ]
+
+// query 5
+[
+	{
+	  "$match": {
+		"Weapon Used Cd": { "$ne": null } // Ensure weapon was used
+	  }
+	},
+	{
+	  "$group": {
+		"_id": {
+		  "Crm Cd": "$Crm Cd",
+		  "Weapon Used Cd": "$Weapon Used Cd"
+		},
+		"areas": { "$addToSet": "$AREA" } // Collect distinct areas
+	  }
+	},
+	{
+	  "$match": {
+		"areas.1": { "$exists": true } // Filter to crimes in more than one area
+	  }
+	},
+	{
+	  "$project": {
+		"_id": 0,
+		"crime_code": "$_id.Crm Cd",
+		"weapon_code": "$_id.Weapon Used Cd",
+		"areas": 1
+	  }
+	}
+  ]
+  
   
 
 // query 6
@@ -226,5 +258,28 @@
 	},
 	{
 	  $limit: 50
+	}
+  ]
+
+//query 9
+[
+	{
+	  "$group": {
+		"_id": { "DR_NO": "$DR_NO", "email": "$email" }, 
+		"distinct_badges": { "$addToSet": "$badge_number" }
+	  }
+	},
+	{
+	  "$match": {
+		"$expr": { "$gt": [{ "$size": "$distinct_badges" }, 1] }  // Keep only reports where an email used multiple badges
+	  }
+	},
+	{
+	  "$project": {
+		"_id": 0,
+		"DR_NO": "$_id.DR_NO",
+		"email": "$_id.email",
+		"badge_numbers": "$distinct_badges"
+	  }
 	}
   ]
