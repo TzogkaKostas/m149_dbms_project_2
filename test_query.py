@@ -11,7 +11,7 @@ pipeline = [
 	{"$match": {"TIME OCC": {"$gte": start_time, "$lte": end_time}}},
 	{"$group": {"_id": "$Crm Cd", "total_reports": {"$sum": 1}}},
 	{"$project": {"Crm Cd": "$_id", "total_reports": 1, "_id": 0}},
-	{"$sort": {"total_reports": -1}}  # Sort by the total reports in descending order
+	{"$sort": {"total_reports": -1}}
 ]
 
 results = reports.aggregate(pipeline)
