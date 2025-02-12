@@ -4,7 +4,7 @@
 	  $match: {
 		"TIME OCC": {
 		  $gte: "0800",
-		  $lte: "1700"
+		  $lte: "2200"
 		}
 	  }
 	},
@@ -37,7 +37,7 @@
 		"Crm Cd": 354,
 		"TIME OCC": {
 		  $gte: "0800",
-		  $lte: "1700"
+		  $lte: "2200"
 		}
 	  }
 	},
@@ -110,7 +110,7 @@
 		$project: {
 		"Top Crimes": {
 			$slice: ["$Top Crimes", 3]
-		} // Get only the top 3 crimes per area
+		}
 		}
 	}
 ]
@@ -122,7 +122,7 @@
 		$match: {
 			"TIME OCC": {
 			$gte: "0800",
-			$lte: "1700"
+			$lte: "2200"
 			}
 		}
 		},
@@ -142,7 +142,7 @@
 [
 	{
 	  "$match": {
-		"Weapon Used Cd": { "$ne": null } // Ensure weapon was used
+		"Weapon Used Cd": { "$ne": null }
 	  }
 	},
 	{
@@ -151,12 +151,12 @@
 		  "Crm Cd": "$Crm Cd",
 		  "Weapon Used Cd": "$Weapon Used Cd"
 		},
-		"areas": { "$addToSet": "$AREA" } // Collect distinct areas
+		"areas": { "$addToSet": "$AREA" }
 	  }
 	},
 	{
 	  "$match": {
-		"areas.1": { "$exists": true } // Filter to crimes in more than one area
+		"areas.1": { "$exists": true }
 	  }
 	},
 	{
@@ -187,7 +187,7 @@
 	// {
 	//   $match: {
 	//     "report_details.date_occ":
-	//       "03/01/2020 12:00:00 AM" // Replace with your desired date
+	//       "03/01/2020 12:00:00 AM"
 	//   }
 	// },
 	{
@@ -271,7 +271,7 @@
 	},
 	{
 	  "$match": {
-		"$expr": { "$gt": [{ "$size": "$distinct_badges" }, 1] }  // Keep only reports where an email used multiple badges
+		"$expr": { "$gt": [{ "$size": "$distinct_badges" }, 1] }
 	  }
 	},
 	{

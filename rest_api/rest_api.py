@@ -2,6 +2,7 @@ from flask import Flask, jsonify
 from bson.json_util import dumps
 from queries import execute_query, find_report
 
+
 app = Flask(__name__)
 
 
@@ -25,7 +26,7 @@ def get_report(report_id):
 @app.route('/query/<query_id>', methods=['GET'])
 def run_query(query_id):
 
-	response = execute_query(query_id)
+	response = execute_query(int(query_id))
 
 	if response:
 		return dumps(response), 200
