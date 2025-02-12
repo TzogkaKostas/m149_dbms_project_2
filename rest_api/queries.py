@@ -12,6 +12,36 @@ def find_report(report_id):
 	
 	return report
 
+def upvote_exists(dr_no, badge_number):
+	query = { "DR_NO": dr_no, "badge_number": badge_number}
+
+	response = upvotes.find_one(query)
+
+	return response != None
+	
+
+def insert_upvote():
+
+	if not all(key in request.json for key in ["DR_NO", "name", "email", "badge_number"]):
+		return None, "error body"
+
+	dr_no = request.json['DR_NO']
+	name = request.json['name']
+	email = request.json['email']
+	badge_number = request.json['badge_number']
+
+	if (upvote_exists(dr_no, badge_number)):
+		return None, "already exists"
+
+	upvote = {"DR_NO":dr_no, "name":name, "email":email, "badge_number":badge_number}
+
+	print(upvote)
+
+	response = upvotes.insert_one(upvote)
+
+	return response.inserted_id, ""
+
+
 def execute_query(query_id):
 
 	if query_id < 1 or query_id > 10:
@@ -140,8 +170,8 @@ QUERIES = {
 			"$match": {
 				"Crm Cd": __CRIME_CODE__,
 				"TIME OCC": {
-                    "$gte": __START_TIME__,
-                    "$lte": __END_TIME__
+					"$gte": __START_TIME__,
+					"$lte": __END_TIME__
 				}
 			}
 		},

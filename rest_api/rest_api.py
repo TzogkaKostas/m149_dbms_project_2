@@ -1,6 +1,6 @@
 from flask import Flask, jsonify
 from bson.json_util import dumps
-from queries import execute_query, find_report
+from queries import execute_query, find_report, insert_upvote
 
 
 app = Flask(__name__)
@@ -32,6 +32,17 @@ def run_query(query_id):
 		return dumps(response), 200
 	else:
 		return jsonify({'message': 'no response from query'}), 404
+
+
+@app.route('/upvote', methods=["POST"])
+def add_upvote():
+
+	response, message = insert_upvote()
+
+	if response:
+		return dumps(response), 200
+	else:
+		return jsonify({'message': message}), 404
 
 
 if __name__ == '__main__':
