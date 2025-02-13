@@ -41,6 +41,11 @@ def insert_upvote():
 
 	return response.inserted_id, ""
 
+def insert_report():
+
+	response = reports.insert_one(request.json)
+
+	return response.inserted_id, ""
 
 def execute_query(query_id):
 
