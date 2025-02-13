@@ -3,7 +3,7 @@
 ### Database (database dir)
 
 - `create_db.py`
-  - file that reads and parses data from the .csv file and inserts it into the database
+  - file that creates the collections/indexes and reads and parses data from the .csv file and inserts it into the database
 - `generate_upvotes.py`
   - file that generates upvotes and inserts them into the database
 - `queries.json`
@@ -18,7 +18,7 @@ This directory contains the code for the REST API written in Flask.
 
 ### Setup Database
 
-1. Use `./database/create_db.py` file to create the collections in the database and read/parse the data from the .csv file and insert it into the database
+1. Use `./database/create_db.py` file to create the collections/indexes in the database and read/parse the data from the .csv file and insert it into the database
 2. Use `./database/create_db.py` file to generate the upvotes
   
 
