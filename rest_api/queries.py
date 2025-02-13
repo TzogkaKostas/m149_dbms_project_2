@@ -7,10 +7,6 @@ db = client['nosql_la_crime']
 reports = db['reports']
 upvotes = db['upvotes']
 
-def find_report(report_id):
-	report = reports.find_one({'DR_NO': int(report_id)})
-	
-	return report
 
 def upvote_exists(dr_no, badge_number):
 	query = { "DR_NO": dr_no, "badge_number": badge_number}

@@ -11,18 +11,6 @@ def hello_world():
 	return 'NoSQL LA Crime REST API'
 
 
-@app.route('/reports/<report_id>', methods=['GET'])
-def get_report(report_id):
-
-	report = find_report(report_id)
-	print(report)
-
-	if report:
-		return dumps(report), 200
-	else:
-		return jsonify({'message': 'Report not found'}), 404
-
-
 @app.route('/query/<query_id>', methods=['GET'])
 def run_query(query_id):
 
