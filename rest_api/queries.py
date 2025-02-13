@@ -100,9 +100,6 @@ def execute_query(query_id):
 		query = query.replace("__START_TIME__", f'"{start_time}"')
 		query = query.replace("__END_TIME__", f'"{end_time}"')
 
-	elif query_id == 5:
-		query = query  # No parameters needed
-
 	elif query_id == 6:
 		date_occ = request.args.get('date_occ')
 		if not date_occ:
