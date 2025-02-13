@@ -119,7 +119,7 @@ def execute_query(query_id):
 	elif query_id == 10:
 		name = request.args.get('name')
 		if not name:
-			name = "John Doe"
+			name = "Diana Ewing"
 
 		query = query.replace("__NAME__", f'"{name}"')
 
@@ -335,24 +335,6 @@ QUERIES = {
 	]
 	""",
 
-	# 7: """
-	# [
-	# 	{
-	# 		"$group": {
-	# 			"_id": "$badge_number",
-	# 			"count": { "$sum": 1 }
-	# 		}
-	# 	},
-	# 	{
-	# 		"$sort": { "count": -1 }
-	# 	},
-	# 	{
-	# 		"$limit": 50
-	# 	}
-	# ]
-	# """,
-
-
 	7: """
 	[
 		{
@@ -423,6 +405,32 @@ QUERIES = {
 				"DR_NO": "$_id.DR_NO",
 				"email": "$_id.email",
 				"badge_numbers": "$distinct_badges"
+			}
+		}
+	]
+	""",
+	10: """
+	[
+		{
+			"$match": {
+				"name": __NAME__
+			}
+		},
+		{
+			"$lookup": {
+				"from": "reports",
+				"localField": "DR_NO",
+				"foreignField": "DR_NO",
+				"as": "report_info"
+			}
+		},
+		{
+			"$unwind": "$report_info"
+		},
+		{
+			"$project": {
+				"area": "$report_info.AREA NAME",
+				"_id": 0
 			}
 		}
 	]

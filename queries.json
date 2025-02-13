@@ -261,7 +261,7 @@
 	}
   ]
 
-//query 9
+// query 9
 [
 	{
 	  "$group": {
@@ -283,3 +283,29 @@
 	  }
 	}
   ]
+
+// query
+[
+	{
+	  $match: {
+		name: "Diana Ewing"
+	  }
+	},
+	{
+	  $lookup: {
+		from: "reports",
+		localField: "DR_NO",
+		foreignField: "DR_NO",
+		as: "report_info"
+	  }
+	},
+	{
+	  $unwind: "$report_info"
+	},
+	{
+	  $project: {
+		area: "$report_info.AREA NAME",
+		_id: 0
+	  }
+	}
+]
