@@ -7,7 +7,7 @@ import pymongo
 
 
 def get_data_file():
-	folder_name = "../data_project_1/"
+	folder_name = "../../data_project_1/"
 	file_path = folder_name + "Crime_Data_from_2020_to_Present_20241027.csv"
 	file_path_100 = folder_name + "temp_100.csv"
 	file_path_10000 = folder_name + "temp_10000.csv"
