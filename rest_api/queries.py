@@ -112,7 +112,7 @@ def execute_query(query_id):
 	elif query_id == 10:
 		name = request.args.get('name')
 		if not name:
-			name = "Diana Ewing"
+			name = "Thomas Marks"
 
 		query = query.replace("__NAME__", f'"{name}"')
 
@@ -352,7 +352,7 @@ QUERIES = {
 		{
 			"$sort": { "count": -1 }
 		},
-		{$limit: 50}
+		{"$limit": 50}
 	]
 	""",
 

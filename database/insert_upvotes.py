@@ -96,6 +96,8 @@ def insert_data(data):
 
 	upvotes_collection.insert_many(data)
 
+	print(upvotes_collection.count_documents({}), "upvotes inserted into 'upvotes' collection")
+
 
 fake = Faker()
 
