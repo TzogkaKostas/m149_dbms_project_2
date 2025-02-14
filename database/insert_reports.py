@@ -48,6 +48,7 @@ reports_collection = nosql_la_crime["reports"]
 
 reports_collection.create_index('DR_NO', unique = True)
 reports_collection.create_index('Crm Cd', unique = False)
+reports_collection.create_index('TIME OCC', unique = False)
 
 x = reports_collection.insert_many(json_records)
 print(reports_collection.count_documents({}), "reports inserted into 'reports' collection")
