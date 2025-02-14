@@ -141,8 +141,6 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 **URL:**
 `POST /report`
 
-**Request Body :**
-
 **Request Body:**
 
 | Parameter        |

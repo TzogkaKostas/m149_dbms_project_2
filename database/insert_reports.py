@@ -21,14 +21,6 @@ def get_data_file():
 	return selected_file
 
 
-def get_data():
-  data =[
-  	  { "dr_no": "12345678", "victim_age": 18 },
-  	  { "dr_no": "12345679", "victim_age": 28 }
-  ] 
-
-  return data
-
 start = time.time()
 
 
@@ -58,7 +50,7 @@ reports_collection.create_index('DR_NO', unique = True)
 reports_collection.create_index('Crm Cd', unique = False)
 
 x = reports_collection.insert_many(json_records)
-print(reports_collection.count_documents({}))
+print(reports_collection.count_documents({}), "reports inserted into 'reports' collection")
 
 
 end = time.time()

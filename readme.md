@@ -2,9 +2,9 @@
 
 ### Database (database dir)
 
-- `create_db.py`
+- `insert_reports.py`
   - file that creates the collections/indexes and reads and parses data from the .csv file and inserts it into the database. Indexes were created for fields 'DR_NO', 'Crm Cd' and 'badge_number' which are mostly used during the $group stage of aggregation pipeline of the queries.
-- `generate_upvotes.py`
+- `insert_upvotes.py`
   - file that generates upvotes and inserts them into the database
 - `queries.json`
   - the 10 queries. These can be used directly in MongoDB.
@@ -18,8 +18,8 @@ This directory contains the code for the REST API written in Flask.
 
 ### Setup Database
 
-1. Use `./database/create_db.py` file to create the collections/indexes in the database and read/parse the data from the .csv file and insert it into the database
-2. Use `./database/create_db.py` file to generate the upvotes
+1. Use `./database/insert_reports.py` file to create the collections/indexes in the database and read/parse the data from the .csv file and insert it into the database
+2. Use `./database/insert_upvotes.py` file to generate the upvotes and insert them into the database
   
 
 ### Start the REST API

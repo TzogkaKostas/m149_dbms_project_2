@@ -30,15 +30,16 @@ def read_data(file_path):
 	# Replace "UNK" in 'Status Desc' with 'CC' in 'Status' column
 	df.loc[df['Status Desc'] == 'UNK', 'Status'] = 'CC'
 
-	report_ids = df['DR_NO'].dropna().values
+	report_DR_NOs = df['DR_NO'].dropna().values
 
-	return report_ids
+	return report_DR_NOs
 
 
 def generate_officers(fake, num_officers):
 	used_badge_numbers = set()
 	officers = {}
 
+	# allow some duplicate emails so that query 9 has non-empty results
 	emails = [fake.email() for _ in range(int(0.95*num_officers))]
 
 	while len(used_badge_numbers) < num_officers:
@@ -46,11 +47,9 @@ def generate_officers(fake, num_officers):
 		if badge_number not in used_badge_numbers:
 			used_badge_numbers.add(badge_number)
 
-			email = random.choice(emails)
-
 			officers[badge_number] = {
 				'name': fake.name(),
-				'email': email,
+				'email': random.choice(emails),
 				'badge_number': badge_number,
 				'total_upvotes': 0
 			}
@@ -67,18 +66,18 @@ def get_random_officer(officers, max_upvotes):
 	return officer
 
 
-def generate_upvotes(report_ids, officers, upvote_threshold=1/3, max_upvotes=1000):
+def generate_upvotes(report_DR_NOs, officers, upvote_threshold=1/3, max_upvotes_per_officer=1000):
 	upvotes = []
 
-	upvoted_reports = random.choices(report_ids.tolist(), k=int(len(report_ids) * upvote_threshold))
+	upvoted_reports = random.choices(report_DR_NOs.tolist(), k=int(len(report_DR_NOs) * upvote_threshold))
 
-	for report_id in upvoted_reports:
-		officer = get_random_officer(officers, max_upvotes)
+	for dr_no in upvoted_reports:
+		officer = get_random_officer(officers, max_upvotes_per_officer)
 
 		officer['total_upvotes'] += 1
 
 		upvotes.append({
-			'DR_NO': report_id,
+			'DR_NO': dr_no,
 			'name': officer['name'],
 			'email': officer['email'],
 			'badge_number': officer['badge_number']
@@ -98,22 +97,15 @@ def insert_data(data):
 	upvotes_collection.insert_many(data)
 
 
-def main():
-	fake = Faker()
+fake = Faker()
 
-	data_file = get_data_file()
+data_file = get_data_file()
+report_DR_NOs = read_data(data_file)
 
-	report_ids = read_data(data_file)
+officers = generate_officers(fake, 300)
 
-	num_officers = 300
+upvotes = generate_upvotes(report_DR_NOs, officers)
 
-	officer_lookup = generate_officers(fake, num_officers)
-
-	upvotes = generate_upvotes(report_ids, officer_lookup)
-
-	insert_data(upvotes)
+insert_data(upvotes)
 
 
-
-if __name__ == "__main__":
-	main()
