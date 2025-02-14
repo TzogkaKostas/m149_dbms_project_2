@@ -90,9 +90,12 @@ def insert_data(data):
 	db_client = pymongo.MongoClient("mongodb://localhost:27017/")
 	nosql_la_crime = db_client["nosql_la_crime"]
 
-	report_collection = nosql_la_crime["upvotes"]
+	upvotes_collection = nosql_la_crime["upvotes"]
 
-	report_collection.insert_many(data)
+	upvotes_collection.create_index('DR_NO', unique = False)
+	upvotes_collection.create_index('badge_number', unique = False)
+
+	upvotes_collection.insert_many(data)
 
 
 def main():
@@ -108,9 +111,6 @@ def main():
 
 	upvotes = generate_upvotes(report_ids, officer_lookup)
 
-	# for upvote in upvotes:
-		# print(upvote)
-	
 	insert_data(upvotes)
 
 

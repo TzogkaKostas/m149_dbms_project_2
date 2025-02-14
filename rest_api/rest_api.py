@@ -1,6 +1,6 @@
 from flask import Flask, jsonify
 from bson.json_util import dumps
-from queries import execute_query, find_report, insert_upvote, insert_report
+from queries import execute_query, insert_upvote, insert_report
 
 
 app = Flask(__name__)

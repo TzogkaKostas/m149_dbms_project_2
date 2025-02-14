@@ -1,311 +1,285 @@
-// query  1
-[
-	{
-	  $match: {
-		"TIME OCC": {
-		  $gte: "0800",
-		  $lte: "2200"
+{
+	"1": [
+	  {
+		"$match": {
+		  "TIME OCC": {
+			"$gte": "0800",
+			"$lte": "2200"
+		  }
+		}
+	  },
+	  {
+		"$group": {
+		  "_id": "$Crm Cd",
+		  "total_reports": {
+			"$sum": 1
+		  }
+		}
+	  },
+	  {
+		"$project": {
+		  "Crm Cd": "$_id",
+		  "total_reports": 1,
+		  "_id": 0
+		}
+	  },
+	  {
+		"$sort": {
+		  "total_reports": -1
 		}
 	  }
-	},
-	{
-	  $group: {
-		_id: "$Crm Cd",
-		total_reports: {
-		  $sum: 1
+	],
+	"2": [
+	  {
+		"$match": {
+		  "Crm Cd": "354",
+		  "TIME OCC": {
+			"$gte": "0800",
+			"$lte": "2200"
+		  }
+		}
+	  },
+	  {
+		"$group": {
+		  "_id": "$Date Rptd",
+		  "total_reports": { "$sum": 1 }
+		}
+	  },
+	  {
+		"$sort": {
+		  "_id": 1
 		}
 	  }
-	},
-	{
-		$project: {
-		 "Crm Cd": "$_id",
-		total_reports: 1,
-		_id: 0
-	  }
-	},
-	{
-	  $sort: {
-		total_reports: -1
-	  }
-	}
-]
-
-// query 2
-[
-	{
-	  $match: {
-		"Crm Cd": 354,
-		"TIME OCC": {
-		  $gte: "0800",
-		  $lte: "2200"
+	],
+	"3": [
+	  {
+		"$match": {
+		  "DATE OCC": "03/01/2020 12:00:00 AM"
 		}
-	  }
-	},
-	{
-	  $group: {
-		_id: "$Date Rptd",
-		total_reports: { $sum: 1 }
-	  }
-	},
-	{
-	  $sort: {
-		"_id": 1
-	  }
-	}
-]
-  
-
-// query 3
-
-[
-	{
-		$match: {
-		"DATE OCC": "03/01/2020 12:00:00 AM"
-		}
-	},
-	{
-		$project: {
-		"AREA NAME": 1,
-		Crimes: [
+	  },
+	  {
+		"$project": {
+		  "AREA NAME": 1,
+		  "Crimes": [
 			"$Crm Cd 1",
 			"$Crm Cd 2",
 			"$Crm Cd 3",
 			"$Crm Cd 4"
-		]
+		  ]
 		}
-	},
-	{
-		$unwind: "$Crimes"
-	},
-	{
-		$match: {
-		Crimes: {
-			$ne: null
+	  },
+	  {
+		"$unwind": "$Crimes"
+	  },
+	  {
+		"$match": {
+		  "Crimes": {
+			"$ne": null
+		  }
 		}
-		}
-	},
-	{
-		$group: {
-		_id: {
+	  },
+	  {
+		"$group": {
+		  "_id": {
 			"AREA NAME": "$AREA NAME",
-			Crime: "$Crimes"
-		},
-		count: {
-			$sum: 1
+			"Crime": "$Crimes"
+		  },
+		  "count": {
+			"$sum": 1
+		  }
 		}
-		}
-	},
-	{
-		$group: {
-		_id: "$_id.AREA NAME",
-		"Top Crimes": {
-			$push: {
-			"Crime Code": "$_id.Crime",
-			Count: "$count"
-			}
-		}
-		}
-	},
-	{
-		$project: {
-		"Top Crimes": {
-			$slice: ["$Top Crimes", 3]
-		}
-		}
-	}
-]
-
-
-// query 4
-[
-	{
-		$match: {
-			"TIME OCC": {
-			$gte: "0800",
-			$lte: "2200"
-			}
-		}
-		},
-	{
+	  },
+	  {
 		"$group": {
-		"_id": "$Crm Cd",
-		"count": { "$sum": 1 }
+		  "_id": "$_id.AREA NAME",
+		  "Top Crimes": {
+			"$push": {
+			  "Crime Code": "$_id.Crime",
+			  "Count": "$count"
+			}
+		  }
 		}
-	},
-	{
+	  },
+	  {
+		"$project": {
+		  "Top Crimes": {
+			"$slice": ["$Top Crimes", 3]
+		  }
+		}
+	  }
+	],
+	"4": [
+	  {
+		"$match": {
+		  "TIME OCC": {
+			"$gte": "0800",
+			"$lte": "2200"
+		  }
+		}
+	  },
+	  {
+		"$group": {
+		  "_id": "$Crm Cd",
+		  "count": { "$sum": 1 }
+		}
+	  },
+	  {
 		"$sort": { "count": 1 }
-	},
-	{ "$limit": 2 }
-]
-
-// query 5
-[
-	{
-	  "$match": {
-		"Weapon Used Cd": { "$ne": null }
-	  }
-	},
-	{
-	  "$group": {
-		"_id": {
-		  "Crm Cd": "$Crm Cd",
-		  "Weapon Used Cd": "$Weapon Used Cd"
-		},
-		"areas": { "$addToSet": "$AREA" }
-	  }
-	},
-	{
-	  "$match": {
-		"areas.1": { "$exists": true }
-	  }
-	},
-	{
-	  "$project": {
-		"_id": 0,
-		"crime_code": "$_id.Crm Cd",
-		"weapon_code": "$_id.Weapon Used Cd",
-		"areas": 1
-	  }
-	}
-  ]
-  
-  
-
-// query 6
-[
-	{
-	  $lookup: {
-		from: "reports",
-		localField: "DR_NO",
-		foreignField: "DR_NO",
-		as: "report_details"
-	  }
-	},
-	{
-	  $unwind: "$report_details"
-	},
-	// {
-	//   $match: {
-	//     "report_details.date_occ":
-	//       "03/01/2020 12:00:00 AM"
-	//   }
-	// },
-	{
-	  $group: {
-		_id: "$DR_NO",
-		upvote_count: {
-		  $sum: 1
+	  },
+	  { "$limit": 2 }
+	],
+	"5": [
+	  {
+		"$match": {
+		  "Weapon Used Cd": { "$ne": null }
 		}
-	  }
-	},
-	{
-	  $sort: {
-		upvote_count: -1
-	  }
-	},
-	{
-	  $limit: 50
-	}
-  ]
-
-// query 7
-[
-	{
+	  },
+	  {
 		"$group": {
-		"_id": "$badge_number",
-		"count": { "$sum": 1 }
+		  "_id": {
+			"Crm Cd": "$Crm Cd",
+			"Weapon Used Cd": "$Weapon Used Cd"
+		  },
+		  "areas": { "$addToSet": "$AREA" }
 		}
-	},
-	{
+	  },
+	  {
+		"$match": {
+		  "$expr": { "$gt": [{ "$size": "$areas" }, 1] }
+		}
+	  },
+	  {
+		"$project": {
+		  "_id": 0,
+		  "crime_code": "$_id.Crm Cd",
+		  "weapon_code": "$_id.Weapon Used Cd",
+		  "areas": 1
+		}
+	  }
+	],
+	"6": [
+	  {
+		"$lookup": {
+		  "from": "reports",
+		  "localField": "DR_NO",
+		  "foreignField": "DR_NO",
+		  "as": "report_details"
+		}
+	  },
+	  {
+		"$unwind": "$report_details"
+	  },
+	  {
+		"$match": {
+		  "report_details.DATE OCC": "03/01/2020 12:00:00 AM"
+		}
+	  },
+	  {
+		"$group": {
+		  "_id": "$DR_NO",
+		  "upvote_count": {
+			"$sum": 1
+		  }
+		}
+	  },
+	  {
+		"$sort": {
+		  "upvote_count": -1
+		}
+	  },
+	  {
+		"$limit": 50
+	  }
+	],
+	"7": [
+	  {
+		"$group": {
+		  "_id": "$badge_number",
+		  "count": { "$sum": 1 }
+		}
+	  },
+	  {
 		"$sort": { "count": -1 }
-	},
-  {$limit: 50}
-]
-
-//query 8
-[
-	{
-	  $lookup: {
-		from: "reports",
-		localField: "DR_NO",
-		foreignField: "DR_NO",
-		as: "report_info"
+	  },
+	  { "$limit": 50 }
+	],
+	"8": [
+	  {
+		"$lookup": {
+		  "from": "reports",
+		  "localField": "DR_NO",
+		  "foreignField": "DR_NO",
+		  "as": "report_info"
+		}
+	  },
+	  {
+		"$unwind": "$report_info"
+	  },
+	  {
+		"$group": {
+		  "_id": {
+			"badge_number": "$badge_number",
+			"area_name": "$report_info.AREA NAME"
+		  }
+		}
+	  },
+	  {
+		"$group": {
+		  "_id": "$_id.badge_number",
+		  "total_areas": { "$sum": 1 }
+		}
+	  },
+	  {
+		"$sort": { "total_areas": -1 }
+	  },
+	  {
+		"$limit": 50
 	  }
-	},
-	{
-	  $unwind: "$report_info"
-	},
-	{
-	  $group: {
-		_id: {
-		  badge_number: "$badge_number",
-		  area_name: "$report_info.AREA NAME"
+	],
+	"9": [
+	  {
+		"$group": {
+		  "_id": { "DR_NO": "$DR_NO", "email": "$email" }, 
+		  "distinct_badges": { "$addToSet": "$badge_number" }
+		}
+	  },
+	  {
+		"$match": {
+		  "$expr": { "$gt": [{ "$size": "$distinct_badges" }, 1] }
+		}
+	  },
+	  {
+		"$project": {
+		  "_id": 0,
+		  "DR_NO": "$_id.DR_NO",
+		  "email": "$_id.email",
+		  "badge_numbers": "$distinct_badges"
 		}
 	  }
-	},
-	{
-	  $group: {
-		_id: "$_id.badge_number",
-		total_areas: {
-		  $sum: 1
+	],
+	"10": [
+	  {
+		"$match": {
+		  "name": "Diana Ewing"
+		}
+	  },
+	  {
+		"$lookup": {
+		  "from": "reports",
+		  "localField": "DR_NO",
+		  "foreignField": "DR_NO",
+		  "as": "report_info"
+		}
+	  },
+	  {
+		"$unwind": "$report_info"
+	  },
+	  {
+		"$project": {
+		  "area": "$report_info.AREA NAME",
+		  "_id": 0
 		}
 	  }
-	},
-	{
-	  $sort: {
-		total_areas: -1
-	  }
-	},
-	{
-	  $limit: 50
-	}
-  ]
-
-// query 9
-[
-	{
-	  "$group": {
-		"_id": { "DR_NO": "$DR_NO", "email": "$email" }, 
-		"distinct_badges": { "$addToSet": "$badge_number" }
-	  }
-	},
-	{
-	  "$match": {
-		"$expr": { "$gt": [{ "$size": "$distinct_badges" }, 1] }
-	  }
-	},
-	{
-	  "$project": {
-		"_id": 0,
-		"DR_NO": "$_id.DR_NO",
-		"email": "$_id.email",
-		"badge_numbers": "$distinct_badges"
-	  }
-	}
-  ]
-
-// query
-[
-	{
-	  $match: {
-		name: "Diana Ewing"
-	  }
-	},
-	{
-	  $lookup: {
-		from: "reports",
-		localField: "DR_NO",
-		foreignField: "DR_NO",
-		as: "report_info"
-	  }
-	},
-	{
-	  $unwind: "$report_info"
-	},
-	{
-	  $project: {
-		area: "$report_info.AREA NAME",
-		_id: 0
-	  }
-	}
-]
+	]
+  }
+  

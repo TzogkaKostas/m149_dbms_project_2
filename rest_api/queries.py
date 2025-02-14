@@ -162,6 +162,7 @@ QUERIES = {
 		}
 	]
 	""",
+
 	2: """
 	[
 		{
@@ -302,25 +303,37 @@ QUERIES = {
 	]
 	""",
 
-# TODO: ADD THIS LATER. FOR NOW IT FILTERS OUT EVERYTHING
-#
-# {
-#   $match: {
-#     "report_details.date_occ":
-#       "__DATE_OCC__"
-#   }
-# },
-
 	6: """
 	[
 		{
-			"$group": {
-				"_id": "$DR_NO",
-				"upvote_count": { "$sum": 1 }
+			"$lookup": {
+				"from": "reports",
+				"localField": "DR_NO",
+				"foreignField": "DR_NO",
+				"as": "report_details"
+			}
+		},
+			{
+			"$unwind": "$report_details"
+			},
+		{
+			"$match": {
+				"report_details.DATE OCC":
+				"03/01/2020 12:00:00 AM"
 			}
 		},
 		{
-			"$sort": { "upvote_count": -1 }
+			"$group": {
+				"_id": "$DR_NO",
+				"upvote_count": {
+				"$sum": 1
+				}
+			}
+		},
+		{
+			"$sort": {
+				"upvote_count": -1
+			}
 		},
 		{
 			"$limit": 50
@@ -401,6 +414,7 @@ QUERIES = {
 			}
 		}
 	]
+
 	""",
 	10: """
 	[

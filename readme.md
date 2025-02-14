@@ -3,7 +3,7 @@
 ### Database (database dir)
 
 - `create_db.py`
-  - file that creates the collections/indexes and reads and parses data from the .csv file and inserts it into the database
+  - file that creates the collections/indexes and reads and parses data from the .csv file and inserts it into the database. Indexes were created for fields 'DR_NO', 'Crm Cd' and 'badge_number' which are mostly used during the $group stage of aggregation pipeline of the queries.
 - `generate_upvotes.py`
   - file that generates upvotes and inserts them into the database
 - `queries.json`

@@ -50,22 +50,15 @@ df = df.replace(float('nan'), None)
 
 json_records = df.to_dict(orient="records")
 
-print(json_records[:2])
-
-
-
-# exit()
-
 db_client = pymongo.MongoClient("mongodb://localhost:27017/")
 nosql_la_crime = db_client["nosql_la_crime"]
+reports_collection = nosql_la_crime["reports"]
 
-report_collection = nosql_la_crime["reports"]
+reports_collection.create_index('DR_NO', unique = True)
+reports_collection.create_index('Crm Cd', unique = False)
 
-
-
-x = report_collection.insert_many(json_records)
-
-print(report_collection.count_documents({}))
+x = reports_collection.insert_many(json_records)
+print(reports_collection.count_documents({}))
 
 
 end = time.time()

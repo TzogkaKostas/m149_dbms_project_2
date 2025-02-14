@@ -4,7 +4,7 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Query 1
 
-**URL:**\
+**URL:**
 `GET /query/1`
 
 **Query Parameters:**
@@ -18,7 +18,7 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Query 2
 
-**URL:**\
+**URL:**
 `GET /query/2`
 
 **Query Parameters:**
@@ -33,7 +33,7 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Query 3
 
-**URL:**\
+**URL:**
 `GET /query/3`
 
 **Query Parameters:**
@@ -46,7 +46,7 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Query 4
 
-**URL:**\
+**URL:**
 `GET /query/4`
 
 **Query Parameters:**
@@ -60,14 +60,14 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Query 5
 
-**URL:**\
+**URL:**
 `GET /query/5`
 
 ---
 
 ## Query 6
 
-**URL:**\
+**URL:**
 `GET /query/6`
 
 **Query Parameters:**
@@ -80,28 +80,28 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Query 7
 
-**URL:**\
+**URL:**
 `GET /query/7`
 
 ---
 
 ## Query 8
 
-**URL:**\
+**URL:**
 `GET /query/8`
 
 ---
 
 ## Query 9
 
-**URL:**\
+**URL:**
 `GET /query/9`
 
 ---
 
 ## Query 10
 
-**URL:**\
+**URL:**
 `GET /query/10`
 
 **Query Parameters:**
@@ -114,7 +114,7 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Insert Upvote
 
-**URL:**\
+**URL:**
 `POST /upvote`
 
 **Request Body :**
@@ -138,7 +138,7 @@ Example: http://127.0.0.1:5000/query/2?crime_code=354&start_time=1000&end_time=1
 
 ## Insert Report
 
-**URL:**\
+**URL:**
 `POST /report`
 
 **Request Body :**
