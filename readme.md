@@ -6,7 +6,7 @@
   - file that creates the collections/indexes and reads and parses data from the .csv file and inserts it into the database. Indexes were created for fields 'DR_NO', 'Crm Cd' and 'badge_number' which are mostly used during the $group stage of aggregation pipeline of the queries.
 - `insert_upvotes.py`
   - file that generates upvotes and inserts them into the database
-- `queries.json`
+- `mongodb_queries.json`
   - the 10 queries. These can be used directly in MongoDB.
 
 ### REST API (rest_api dir)

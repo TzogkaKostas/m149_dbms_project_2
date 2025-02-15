@@ -190,62 +190,62 @@ QUERIES = {
 
 	3: """
 	[
-	{
-	  "$match": {
-		"DATE OCC": "03/01/2020 12:00:00 AM"
-	  }
-	},
-	{
-	  "$project": {
-		"AREA NAME": 1,
-		"Crimes": [
-		  "$Crm Cd 1",
-		  "$Crm Cd 2",
-		  "$Crm Cd 3",
-		  "$Crm Cd 4"
-		]
-	  }
-	},
-	{
-	  "$unwind": "$Crimes"
-	},
-	{
-	  "$match": {
-		"Crimes": {
-		  "$ne": null
-		}
-	  }
-	},
-	{
-	  "$group": {
-		"_id": {
-		  "AREA NAME": "$AREA NAME",
-		  "Crime": "$Crimes"
+		{
+			"$match": {
+				"DATE OCC": "03/01/2020 12:00:00 AM"
+			}
 		},
-		"num_crimes": {
-		  "$sum": 1
+		{
+			"$project": {
+				"AREA NAME": 1,
+				"Crimes": [
+					"$Crm Cd 1",
+					"$Crm Cd 2",
+					"$Crm Cd 3",
+					"$Crm Cd 4"
+				]
+			}
+		},
+		{
+			"$unwind": "$Crimes"
+		},
+		{
+			"$match": {
+				"Crimes": {
+					"$ne": null
+				}
+			}
+		},
+		{
+			"$group": {
+				"_id": {
+					"AREA NAME": "$AREA NAME",
+					"Crime": "$Crimes"
+				},
+				"num_crimes": {
+					"$sum": 1
+				}
+			}
+		},
+		{
+			"$group": {
+				"_id": "$_id.AREA NAME",
+				"num_per_crime": {
+					"$push": {
+						"Crime Code": "$_id.Crime",
+						"num_crimes": "$num_crimes"
+					}
+				}
+			}
+		},
+		{
+			"$project": {
+				"top_3_crimes": {
+					"$slice": ["$num_per_crime", 3]
+				}
+			}
 		}
-	  }
-	},
-	{
-	  "$group": {
-		"_id": "$_id.AREA NAME",
-		"num_per_crime": {
-		  "$push": {
-			"Crime Code": "$_id.Crime",
-			"num_crimes": "$num_crimes"
-		  }
-		}
-	  }
-	},
-	{
-	  "$project": {
-		"top_3_crimes": {
-		  "$slice": ["$num_per_crime", 3]
-		}
-	  }
-	}
-  	]
+	]
 	""",
 
 	4: """
@@ -313,27 +313,22 @@ QUERIES = {
 				"as": "report_info"
 			}
 		},
-			{
+		{
 			"$unwind": "$report_info"
-			},
+		},
 		{
 			"$match": {
-				"report_info.DATE OCC":
-				"03/01/2020 12:00:00 AM"
+				"report_info.DATE OCC": "03/01/2020 12:00:00 AM"
 			}
 		},
 		{
 			"$group": {
 				"_id": "$DR_NO",
-				"upvote_count": {
-				"$sum": 1
-				}
+				"upvote_count": { "$sum": 1 }
 			}
 		},
 		{
-			"$sort": {
-				"upvote_count": -1
-			}
+			"$sort": { "upvote_count": -1 }
 		},
 		{
 			"$limit": 50
@@ -345,19 +340,23 @@ QUERIES = {
 	[
 		{
 			"$group": {
-			"_id": "$badge_number",
-			"count": { "$sum": 1 }
+				"_id": "$badge_number",
+				"count": { "$sum": 1 }
 			}
 		},
 		{
 			"$sort": { "count": -1 }
 		},
-	  	{"$project": {
-		  	"_id" : 0,
-		  	"badge_number" : "$_id"
-		  }
-	  	},
-		{"$limit": 50}
+		{
+			"$project": {
+				"_id": 0,
+				"badge_number": "$_id",
+				"count": 1
+			}
+		},
+		{
+			"$limit": 50
+		}
 	]
 	""",
 
@@ -391,11 +390,13 @@ QUERIES = {
 		{
 			"$sort": { "total_areas": -1 }
 		},
-		{	"$project": {
-		  		"_id" : 0,
-		  		"badge_number" : "$_id"
+		{
+			"$project": {
+				"_id": 0,
+				"badge_number": "$_id",
+				"total_areas": 1
 			}
-	  	},
+		},
 		{
 			"$limit": 50
 		}
@@ -424,8 +425,8 @@ QUERIES = {
 			}
 		}
 	]
-
 	""",
+
 	10: """
 	[
 		{
