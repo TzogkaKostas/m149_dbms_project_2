@@ -190,62 +190,62 @@ QUERIES = {
 
 	3: """
 	[
-		{
-			"$match": {
-				"DATE OCC": __DATE_OCC__
-			}
-		},
-		{
-			"$project": {
-				"AREA NAME": 1,
-				"Crimes": [
-					"$Crm Cd 1",
-					"$Crm Cd 2",
-					"$Crm Cd 3",
-					"$Crm Cd 4"
-				]
-			}
-		},
-		{
-			"$unwind": "$Crimes"
-		},
-		{
-			"$match": {
-				"Crimes": {
-					"$ne": null
-				}
-			}
-		},
-		{
-			"$group": {
-				"_id": {
-					"AREA NAME": "$AREA NAME",
-					"Crime": "$Crimes"
-				},
-				"count": {
-					"$sum": 1
-				}
-			}
-		},
-		{
-			"$group": {
-				"_id": "$_id.AREA NAME",
-				"Top Crimes": {
-					"$push": {
-						"Crime Code": "$_id.Crime",
-						"Count": "$count"
-					}
-				}
-			}
-		},
-		{
-			"$project": {
-				"Top Crimes": {
-					"$slice": ["$Top Crimes", 3]
-				}
-			}
+	{
+	  "$match": {
+		"DATE OCC": "03/01/2020 12:00:00 AM"
+	  }
+	},
+	{
+	  "$project": {
+		"AREA NAME": 1,
+		"Crimes": [
+		  "$Crm Cd 1",
+		  "$Crm Cd 2",
+		  "$Crm Cd 3",
+		  "$Crm Cd 4"
+		]
+	  }
+	},
+	{
+	  "$unwind": "$Crimes"
+	},
+	{
+	  "$match": {
+		"Crimes": {
+		  "$ne": null
 		}
-	]
+	  }
+	},
+	{
+	  "$group": {
+		"_id": {
+		  "AREA NAME": "$AREA NAME",
+		  "Crime": "$Crimes"
+		},
+		"num_crimes": {
+		  "$sum": 1
+		}
+	  }
+	},
+	{
+	  "$group": {
+		"_id": "$_id.AREA NAME",
+		"num_per_crime": {
+		  "$push": {
+			"Crime Code": "$_id.Crime",
+			"num_crimes": "$num_crimes"
+		  }
+		}
+	  }
+	},
+	{
+	  "$project": {
+		"top_3_crimes": {
+		  "$slice": ["$num_per_crime", 3]
+		}
+	  }
+	}
+  	]
 	""",
 
 	4: """
@@ -295,8 +295,8 @@ QUERIES = {
 		{
 			"$project": {
 				"_id": 0,
-				"crime_code": "$_id.Crm Cd",
-				"weapon_code": "$_id.Weapon Used Cd",
+				"Crm Cd": "$_id.Crm Cd",
+				"Weapon Used Cd": "$_id.Weapon Used Cd",
 				"areas": 1
 			}
 		}
@@ -310,15 +310,15 @@ QUERIES = {
 				"from": "reports",
 				"localField": "DR_NO",
 				"foreignField": "DR_NO",
-				"as": "report_details"
+				"as": "report_info"
 			}
 		},
 			{
-			"$unwind": "$report_details"
+			"$unwind": "$report_info"
 			},
 		{
 			"$match": {
-				"report_details.DATE OCC":
+				"report_info.DATE OCC":
 				"03/01/2020 12:00:00 AM"
 			}
 		},
@@ -352,6 +352,11 @@ QUERIES = {
 		{
 			"$sort": { "count": -1 }
 		},
+	  	{"$project": {
+		  	"_id" : 0,
+		  	"badge_number" : "$_id"
+		  }
+	  	},
 		{"$limit": 50}
 	]
 	""",
@@ -386,6 +391,11 @@ QUERIES = {
 		{
 			"$sort": { "total_areas": -1 }
 		},
+		{	"$project": {
+		  		"_id" : 0,
+		  		"badge_number" : "$_id"
+			}
+	  	},
 		{
 			"$limit": 50
 		}
