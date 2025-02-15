@@ -30,7 +30,7 @@ def add_upvote():
 	if response:
 		return dumps(response), 200
 	else:
-		return jsonify({'message': message}), 404
+		return jsonify({'message': message}), 409
 
 
 @app.route('/report', methods=["POST"])
