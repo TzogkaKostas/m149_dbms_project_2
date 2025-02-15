@@ -3,7 +3,8 @@ from faker import Faker
 import random
 import pandas as pd
 import pymongo
-
+import time
+import numpy as np
 
 
 def get_data_file():
@@ -32,7 +33,7 @@ def read_data(file_path):
 
 	report_DR_NOs = df['DR_NO'].dropna().values
 
-	return report_DR_NOs
+	return report_DR_NOs.tolist()
 
 
 def generate_officers(fake, num_officers):
@@ -58,21 +59,29 @@ def generate_officers(fake, num_officers):
 
 
 def get_random_officer(officers, max_upvotes):
-	officers_list = list(officers.values())
 
-	officer = random.choice(officers_list)
+	if len(officers) == 0:
+		return None
+
+	officer = random.choice(list(officers.values()))
 	while officer['total_upvotes'] >= max_upvotes:
-		officer = random.choice(officers_list)
+		officers.pop(officer['badge_number'])
+		if len(officers) == 0:
+			return None
+		
+		officer = random.choice(list(officers.values()))
+
 	return officer
 
 
 def generate_upvotes(report_DR_NOs, officers, upvote_threshold=1/3, max_upvotes_per_officer=1000):
 	upvotes = []
-
-	upvoted_reports = random.choices(report_DR_NOs.tolist(), k=int(len(report_DR_NOs) * upvote_threshold))
+	upvoted_reports = random.choices(report_DR_NOs, k=int(len(report_DR_NOs) * upvote_threshold))
 
 	for dr_no in upvoted_reports:
 		officer = get_random_officer(officers, max_upvotes_per_officer)
+		if not officer:
+			break
 
 		officer['total_upvotes'] += 1
 
@@ -99,6 +108,8 @@ def insert_data(data):
 	print(upvotes_collection.count_documents({}), "upvotes inserted into 'upvotes' collection")
 
 
+start = time.time()
+
 fake = Faker()
 
 data_file = get_data_file()
@@ -110,4 +121,5 @@ upvotes = generate_upvotes(report_DR_NOs, officers)
 
 insert_data(upvotes)
 
-
+end = time.time()
+print('Elapsed Time:', (end - start))

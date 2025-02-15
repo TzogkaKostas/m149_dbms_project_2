@@ -55,4 +55,4 @@ print(reports_collection.count_documents({}), "reports inserted into 'reports' c
 
 
 end = time.time()
-print('Elapsed Time:', (end - start)/60)
+print('Elapsed Time:', (end - start))
